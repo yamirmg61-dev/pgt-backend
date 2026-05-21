@@ -34,6 +34,25 @@ spring:
           predicates:
             - Path=/api/v1/users/**
         
+        - id: ms-administration-accounts
+          uri: lb://ms-administration
+          predicates:
+            - Path=/api/v1/accounts/**
+
+        - id: ms-administration-roles
+          uri: lb://ms-administration
+          predicates:
+            - Path=/api/v1/roles/**
+        
+        - id: ms-inventory-locations
+          uri: lb://ms-inventory
+          predicates:
+            - Path=/api/v1/locations/**
+
+        - id: ms-inventory-warehouses
+          uri: lb://ms-inventory
+          predicates:
+            - Path=/api/v1/warehouses/**
 eureka:
   client:
     service-url:
